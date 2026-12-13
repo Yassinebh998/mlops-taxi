@@ -5,3 +5,6 @@ data/processed/
 models/
 mlruns/
 .env
+mlruns/
+mlartifacts/
+mlflow.db

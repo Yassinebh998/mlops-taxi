@@ -8,3 +8,13 @@ stages:
       - data
     outs:
       - data/processed
+  train:
+    cmd: python src/models/train.py
+    deps:
+      - src/models/train.py
+      - data/processed/reference.parquet
+    params:
+      - train
+    metrics:
+      - metrics.json:
+          cache: false
