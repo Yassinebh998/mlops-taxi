@@ -1,7 +1,8 @@
 import sys
 
-from mlflow.tracking import MlflowClient
 import mlflow
+from mlflow.exceptions import MlflowException
+from mlflow.tracking import MlflowClient
 
 MODEL_NAME = "taxi-duration-model"
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
@@ -11,9 +12,8 @@ client = MlflowClient()
 def alias_version(alias):
     try:
         return client.get_model_version_by_alias(MODEL_NAME, alias).version
-    except Exception:
+    except MlflowException:
         return None
-
 
 def promote():
     staging = alias_version("staging")

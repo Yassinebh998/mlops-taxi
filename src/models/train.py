@@ -1,7 +1,7 @@
 import json
+import os
 import subprocess
 import warnings
-import os
 
 import mlflow
 import mlflow.sklearn
@@ -26,7 +26,7 @@ TARGET = "duration_min"
 def git_commit():
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    except Exception:
+    except (subprocess.CalledProcessError, OSError):
         return "unknown"
 
 

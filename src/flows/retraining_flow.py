@@ -50,11 +50,12 @@ def retraining_flow(force: bool = False):
     run_script("src/data/preprocess.py")
     drift, share = detect_drift()
     if not (drift or force):
-        log.info("No significant drift, keeping current model.")
+        log.info(f"Only {share:.0%} of features drifted, keeping current model.")
         return "skipped"
+    log.info(f"Retraining ({share:.0%} of features drifted, forced={force}).")
     build_training_set()
     run_script("src/models/train.py", env={"TRAIN_FILE": COMBINED})
-    run_script("src/models/promote.py")  # see step 4
+    run_script("src/models/promote.py")
     return "retrained"
 
 
