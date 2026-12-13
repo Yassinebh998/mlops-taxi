@@ -1,6 +1,7 @@
+from pathlib import Path
+
 import pandas as pd
 import yaml
-from pathlib import Path
 
 FEATURES = ["VendorID", "passenger_count", "trip_distance",
             "PULocationID", "DOLocationID", "hour", "dayofweek"]
@@ -29,7 +30,8 @@ def clean_and_featurize(path, sample_size, seed):
 
 
 if __name__ == "__main__":
-    params = yaml.safe_load(open("params.yaml"))["data"]
+    with open("params.yaml") as f:
+        params = yaml.safe_load(f)["data"]
     out = Path("data/processed")
     out.mkdir(parents=True, exist_ok=True)
 

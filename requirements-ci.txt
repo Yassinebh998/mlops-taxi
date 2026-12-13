@@ -1,0 +1,6 @@
+-r requirements-api.txt
+pyarrow
+pyyaml
+pytest
+httpx
+ruff
