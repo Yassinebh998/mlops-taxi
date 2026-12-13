@@ -1,0 +1,27 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/data/preprocess.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: e6530488e400691808776501335432cc.dir
+      size: 100310925
+      nfiles: 2
+    - path: src/data/preprocess.py
+      hash: md5
+      md5: 2fe8ac2e0ea764842b35af85b4f864f4
+      size: 1612
+    params:
+      params.yaml:
+        data:
+          ref_file: data/raw/yellow_tripdata_2024-01.parquet
+          new_file: data/raw/yellow_tripdata_2024-02.parquet
+          sample_size: 100000
+          seed: 42
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 4db044c18d8ad6ec4d199556f74ebb1f.dir
+      size: 1371974
+      nfiles: 2
