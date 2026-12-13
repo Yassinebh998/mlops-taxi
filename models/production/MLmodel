@@ -1,0 +1,22 @@
+artifact_path: file:C:/Users/HP/mlops-taxi/mlruns/1/models/m-b3563e5274e94a8485b790220a679aa5/artifacts
+flavors:
+  python_function:
+    data: model.ubj
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.13.7
+  xgboost:
+    code: null
+    data: model.ubj
+    model_class: xgboost.sklearn.XGBRegressor
+    model_format: ubj
+    xgb_version: 3.4.1
+mlflow_version: 3.18.1
+model_id: m-b3563e5274e94a8485b790220a679aa5
+model_size_bytes: 4211965
+model_uuid: m-b3563e5274e94a8485b790220a679aa5
+prompts: null
+run_id: 604addadcf3044818f083a3c4da60a83
+utc_time_created: '2026-12-13 20:07:18.006815'
